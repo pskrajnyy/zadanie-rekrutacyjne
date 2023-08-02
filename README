@@ -1,0 +1,11 @@
+mvn spring-boot:run
+npm run start
+
+Backend odpala sie na porcie 8080
+Frontend odpala sie na porcie 4200
+
+Dla Backendu dostepny jest rowniez Swagger: http://localhost:8080/swagger-ui.html
+Frontend zosta? zrobiony z u?yciem biblioteki PrimeNG: https://primeng.org
+
+Backend uzywa bazy danych H2 w pamieci.
+Przy starcie aplikacji backendowej, zostaje odpalony skrypt Liquibase ktory tworzy tabele w bazie danych.
