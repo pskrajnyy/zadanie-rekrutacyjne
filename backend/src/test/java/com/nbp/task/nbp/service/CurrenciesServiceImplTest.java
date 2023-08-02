@@ -22,6 +22,7 @@ import org.mockito.MockitoAnnotations;
 import com.nbp.task.nbp.client.nbp.NbpApiClient;
 import com.nbp.task.nbp.client.nbp.dto.ResponseFromNbp;
 import com.nbp.task.nbp.domain.RequestInformation;
+import com.nbp.task.nbp.dto.CurrenciesRequestBody;
 import com.nbp.task.nbp.exception.RecordNotFoundException;
 import com.nbp.task.nbp.repository.RequestInformationRepository;
 
@@ -93,7 +94,10 @@ class CurrenciesServiceImplTest {
         when(nbpApiClient.getExchangeRates()).thenReturn(Collections.singletonList(exchangeRates));
 
         // When
-        BigDecimal result = currenciesService.getExchangeRate(currencyCode, requester);
+        CurrenciesRequestBody currenciesRequestBody = new CurrenciesRequestBody();
+        currenciesRequestBody.setCurrencyCode(currencyCode);
+        currenciesRequestBody.setRequester(requester);
+        BigDecimal result = currenciesService.getExchangeRate(currenciesRequestBody);
 
         // Then
         assertEquals(rateValue, result);
@@ -117,6 +121,9 @@ class CurrenciesServiceImplTest {
         when(nbpApiClient.getExchangeRates()).thenReturn(Collections.singletonList(exchangeRates));
 
         // When & Then
-        assertThrows(RecordNotFoundException.class, () -> currenciesService.getExchangeRate(currencyCode, requester));
+        CurrenciesRequestBody currenciesRequestBody = new CurrenciesRequestBody();
+        currenciesRequestBody.setCurrencyCode(currencyCode);
+        currenciesRequestBody.setRequester(requester);
+        assertThrows(RecordNotFoundException.class, () -> currenciesService.getExchangeRate(currenciesRequestBody));
     }
 }

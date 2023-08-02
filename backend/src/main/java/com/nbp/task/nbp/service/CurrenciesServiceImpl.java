@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.nbp.task.nbp.client.nbp.NbpApiClient;
 import com.nbp.task.nbp.client.nbp.dto.ResponseFromNbp;
 import com.nbp.task.nbp.domain.RequestInformation;
+import com.nbp.task.nbp.dto.CurrenciesRequestBody;
 import com.nbp.task.nbp.exception.RecordNotFoundException;
 import com.nbp.task.nbp.repository.RequestInformationRepository;
 import lombok.AllArgsConstructor;
@@ -26,17 +27,17 @@ public class CurrenciesServiceImpl implements CurrenciesService {
     }
 
     @Override
-    public BigDecimal getExchangeRate(String currencyCode, String requester) {
+    public BigDecimal getExchangeRate(CurrenciesRequestBody currenciesRequestBody) {
         ResponseFromNbp exchangeRates = nbpApiClient.getExchangeRates().get(0);
 
         Optional<ResponseFromNbp.Rate> optionalRate = exchangeRates.rates().stream()
-                .filter(rate -> rate.code().equals(currencyCode))
+                .filter(rate -> rate.code().equals(currenciesRequestBody.getCurrencyCode()))
                 .findFirst();
 
         if (optionalRate.isPresent()) {
             RequestInformation requestInformation = RequestInformation.builder()
-                    .currency(currencyCode)
-                    .name(requester)
+                    .currency(currenciesRequestBody.getCurrencyCode())
+                    .name(currenciesRequestBody.getRequester())
                     .date(ZonedDateTime.now())
                     .rate(optionalRate.get().mid())
                     .build();

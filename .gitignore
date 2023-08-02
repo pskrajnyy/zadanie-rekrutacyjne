@@ -34,3 +34,6 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 /.idea/sonarlint/issuestore/
+frontend/.angular
+frontend/node_modules
+/frontend/.idea/

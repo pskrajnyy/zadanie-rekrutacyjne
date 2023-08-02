@@ -1,0 +1,64 @@
+<div class="content" role="main">
+    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+        <div class="flex flex-row">
+            <div class="formgroup-inline mb-4">
+                <div class="field">
+                    <label for="currencyCode" class="p-sr-only">Currency code</label>
+                    <input formControlName="currencyCode" id="currencyCode" type="text"
+                           class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary"
+                           placeholder="Currency code">
+                    <div *ngIf="currencyCode.invalid && (currencyCode.dirty || currencyCode.touched)"
+                         class="invalid-feedback">
+                        <div *ngIf="currencyCode.errors?.['required']">
+                            This field is required.
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="requester" class="p-sr-only">Requester</label>
+                    <input formControlName="requester" id="requester" type="text"
+                           class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary"
+                           placeholder="Requester">
+                    <div *ngIf="requester.invalid && (requester.dirty || requester.touched)" class="invalid-feedback">
+                        <div *ngIf="requester.errors?.['required']">
+                            This field is required.
+                        </div>
+                    </div>
+                </div>
+                <button type="submit"
+                        class="bg-primary border-primary-500 px-3 py-2 text-base border-1 border-solid border-round cursor-pointer transition-all transition-duration-200 hover:bg-primary-600 hover:border-primary-600 active:bg-primary-700 active:border-primary-700">
+                    Submit
+                </button>
+            </div>
+            <div class="flex" *ngIf="this.response !== ''">
+                <p class="ml-2">{{this.response}} PLN</p>
+            </div>
+        </div>
+    </form>
+    <button type="button" (click)="getAllRequestInformations()"
+            class="bg-primary border-primary-500 px-3 py-2 text-base border-1 border-solid border-round cursor-pointer transition-all transition-duration-200 hover:bg-primary-600 hover:border-primary-600 active:bg-primary-700 active:border-primary-700">
+        Get request informations
+    </button>
+    <div>
+        <p-table [value]="results" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>ID</th>
+                    <th>Currency</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Rate</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-requestInformation>
+                <tr>
+                    <td>{{ requestInformation.id }}</td>
+                    <td>{{ requestInformation.currency }}</td>
+                    <td>{{ requestInformation.name }}</td>
+                    <td>{{ requestInformation.date}}</td>
+                    <td>{{ requestInformation.rate }} PLN</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
