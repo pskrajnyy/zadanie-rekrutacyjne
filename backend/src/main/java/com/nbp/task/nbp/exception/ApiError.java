@@ -1,0 +1,37 @@
+package com.nbp.task.nbp.exception;
+
+import java.time.LocalDateTime;
+import java.util.Arrays;
+
+import org.springframework.http.HttpStatus;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
+
+@Data
+class ApiError {
+    private String exceptionType;
+    private HttpStatus status;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy hh:mm:ss")
+    private LocalDateTime timestamp;
+    private String message;
+    private String debugMessage;
+
+    private ApiError() {
+        timestamp = LocalDateTime.now();
+    }
+
+    ApiError(HttpStatus status, Throwable ex) {
+        this();
+        this.status = status;
+        this.message = ex.getLocalizedMessage();
+        this.debugMessage = null;
+    }
+
+    ApiError(HttpStatus status, Throwable ex, StackTraceElement[] stackTraceElements) {
+        this();
+        this.status = status;
+        this.message = ex.getLocalizedMessage();
+        this.debugMessage = Arrays.toString(stackTraceElements);
+    }
+}
